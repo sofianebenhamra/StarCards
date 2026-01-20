@@ -1,0 +1,11 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Star Wars Characters" %>
+
+<h1 style="text-align: center; margin-bottom: 2rem;">Star Wars Characters</h1>
+
+<div class="people-grid">
+  <% @people.each do |person| %>
+    <%= render partial: "world/person", locals: { person: person } %>
+  <% end %>
+</div>

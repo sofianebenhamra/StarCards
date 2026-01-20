@@ -1,0 +1,19 @@
+<div id="<%= dom_id person %>" class="person-card">
+  <h2><%= person.name %></h2>
+  
+  <div class="person-details">
+    <p><strong>Planet:</strong> <%= person.planet.name %></p>
+    <p><strong>Species:</strong> <%= person.species.present? ? person.species : 'Unknown' %></p>
+    <p><strong>Birth Year:</strong> <%= person.birth_year %></p>
+    <p><strong>Gender:</strong> <%= person.gender %></p>
+    <p><strong>Height:</strong> <%= person.height %> cm</p>
+    <p><strong>Mass:</strong> <%= person.mass %> kg</p>
+    <p><strong>Hair Color:</strong> <%= person.hair_color %></p>
+    <p><strong>Skin Color:</strong> <%= person.skin_color %></p>
+    <p><strong>Eye Color:</strong> <%= person.eye_color %></p>
+  </div>
+
+  <div class="person-actions">
+    <%# All details are now visible on the card %>
+  </div>
+</div>
