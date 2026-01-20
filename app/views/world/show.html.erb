@@ -1,0 +1,56 @@
+<div class="profile-container">
+  <div class="profile-card">
+    <h1 class="profile-title"><%= @person.name %></h1>
+    
+    <div class="profile-details">
+      <div class="detail-item">
+        <span class="label">Planet:</span>
+        <span class="value"><%= @person.planet.name %></span>
+      </div>
+      
+      <div class="detail-item">
+        <span class="label">Species:</span>
+        <span class="value"><%= @person.species.present? ? @person.species : 'Unknown' %></span>
+      </div>
+      
+      <div class="detail-item">
+        <span class="label">Birth Year:</span>
+        <span class="value"><%= @person.birth_year %></span>
+      </div>
+      
+      <div class="detail-item">
+        <span class="label">Gender:</span>
+        <span class="value"><%= @person.gender.capitalize %></span>
+      </div>
+      
+      <div class="detail-item">
+        <span class="label">Height:</span>
+        <span class="value"><%= @person.height %> cm</span>
+      </div>
+      
+      <div class="detail-item">
+        <span class="label">Mass:</span>
+        <span class="value"><%= @person.mass %> kg</span>
+      </div>
+      
+      <div class="detail-item">
+        <span class="label">Hair Color:</span>
+        <span class="value"><%= @person.hair_color.capitalize %></span>
+      </div>
+      
+      <div class="detail-item">
+        <span class="label">Skin Color:</span>
+        <span class="value"><%= @person.skin_color.capitalize %></span>
+      </div>
+      
+      <div class="detail-item">
+        <span class="label">Eye Color:</span>
+        <span class="value"><%= @person.eye_color.capitalize %></span>
+      </div>
+    </div>
+
+    <div class="profile-actions">
+      <%= link_to "Back to World", world_path, class: "btn-back" %>
+    </div>
+  </div>
+</div>
