@@ -10,10 +10,15 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_20_084826) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_21_101230) do
   create_table "films", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.string "tittle"
+    t.string "director"
+    t.integer "episode_id"
+    t.text "opening_crawl"
+    t.string "producer"
+    t.string "release_date"
+    t.string "title"
     t.datetime "updated_at", null: false
     t.string "url"
   end
@@ -43,8 +48,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_20_084826) do
   create_table "planets", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "climate"
     t.datetime "created_at", null: false
+    t.text "description"
     t.string "gravity"
     t.string "name"
+    t.string "population"
+    t.string "terrain"
     t.datetime "updated_at", null: false
     t.string "url"
   end

@@ -3,10 +3,10 @@
   <h2><%= person.name %></h2>
   
   <div class="person-details">
-    <p><strong>Planet:</strong> <%= person.planet.name %></p>
+    <p><strong>Planet:</strong> <%= person.planet.name.capitalize %></p>
     <p><strong>Species:</strong> <%= person.species.present? ? person.species : 'Unknown' %></p>
-    <p><strong>Gender:</strong> <%= person.gender.capitalize %></p>
-    <p><strong>Birth year:</strong> <%= person.birth_year%>
+    <p><strong>Gender:</strong> <%= person.gender == 'n/a' ? person.gender.upcase : person.gender.capitalize %></p>
+    <p><strong>Birth year:</strong> <%= person.birth_year == 'unknown' ? person.birth_year.capitalize : person.birth_year %></p>
   </div>
 
   <div class="person-actions">

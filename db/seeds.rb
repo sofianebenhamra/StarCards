@@ -24,11 +24,33 @@ planets_data = fetch_all('https://swapi.dev/api/planets/')
 
 puts "Creating Planets..."
 planets_data.each do |planet_data|
-  Planet.find_or_create_by(url: planet_data['url']) do |p|
-    p.name = planet_data['name']
-    p.climate = planet_data['climate']
-    p.gravity = planet_data['gravity']
-  end
+  planet = Planet.find_or_initialize_by(url: planet_data['url'])
+  planet.name = planet_data['name']
+  planet.climate = planet_data['climate']
+  planet.gravity = planet_data['gravity']
+  planet.terrain = planet_data['terrain']
+  planet.population = planet_data['population']
+  planet.save!
+end
+
+puts "Fetching Species..."
+species_data = fetch_all('https://swapi.dev/api/species/')
+species_map = species_data.each_with_object({}) do |specie, hash|
+  hash[specie['url']] = specie['name']
+end
+
+puts "Fetching Films..."
+films_data = fetch_all('https://swapi.dev/api/films/')
+films_map = films_data.each_with_object({}) do |film_data, hash|
+  film = Film.find_or_initialize_by(url: film_data['url'])
+  film.title = film_data['title']
+  film.episode_id = film_data['episode_id']
+  film.opening_crawl = film_data['opening_crawl']
+  film.director = film_data['director']
+  film.producer = film_data['producer']
+  film.release_date = film_data['release_date']
+  film.save!
+  hash[film.url] = film
 end
 
 puts "Fetching People..."
@@ -40,19 +62,26 @@ people_data.each do |person_data|
   planet = Planet.find_by(url: person_data['homeworld'])
   
   if planet
-    Person.find_or_create_by(url: person_data['url']) do |p|
-      p.name = person_data['name']
-      p.birth_year = person_data['birth_year']
-      p.eye_color = person_data['eye_color']
-      p.gender = person_data['gender']
-      p.hair_color = person_data['hair_color']
-      p.height = person_data['height']
-      p.mass = person_data['mass']
-      p.skin_color = person_data['skin_color']
-      # species is an array of URLs in SWAPI
-      p.species = person_data['species'].join(", ") 
-      p.planet = planet
-    end
+    person = Person.find_or_initialize_by(url: person_data['url'])
+    person.name = person_data['name']
+    person.birth_year = person_data['birth_year']
+    person.eye_color = person_data['eye_color']
+    person.gender = person_data['gender']
+    person.hair_color = person_data['hair_color']
+    person.height = person_data['height']
+    person.mass = person_data['mass']
+    person.skin_color = person_data['skin_color']
+    
+    # Resolve species names from URLs
+    species_names = person_data['species'].map { |url| species_map[url] }.compact
+    person.species = species_names.empty? ? 'Human' : species_names.join(", ")
+    
+    person.planet = planet
+    
+    # Associate films
+    person.films = person_data['films'].map { |url| films_map[url] }.compact
+    
+    person.save!
   else
     puts "Warning: Planet not found for #{person_data['name']} (homeworld: #{person_data['homeworld']})"
   end
