@@ -1,6 +1,6 @@
 require "test_helper"
 
-class WorldControllerTest < ActionDispatch::IntegrationTest
+class CharactersControllerTest < ActionDispatch::IntegrationTest
   setup do
     @person = people(:one)
   end

@@ -46,7 +46,7 @@
     </div>
 
     <div class="profile-actions">
-      <%= link_to "Back to World", world_path, class: "btn-back" %>
+      <%= link_to "Back to Characters", characters_path, class: "btn-back" %>
     </div>
   </div>
 
@@ -54,24 +54,24 @@
   <div class="right-column">
     <!-- Card 2: Description (Placeholder) -->
     <div class="profile-card description-card">
-      <h2 class="card-subtitle">Character description</h2>
+      <h2 class="card-subtitle">Character Description</h2>
       <div class="description-content">
         <p>
           <%= @person.name %> was born on <%= @person.planet.name %> in year <%= @person.birth_year %>. <%= pronoun_for(@person) %> stands at <%= @person.height %>cm for <%= @person.mass %>kg with a <%= @person.skin_color %> skin color with <%= @person.eye_color %> and <%= @person.hair_color %> hairs.
         </p>
       </div>
 
-      <h2 class="card-subtitle" style="margin-top: 2rem;">Homeworld description</h2>
+      <h2 class="card-subtitle" style="margin-top: 2rem;">Homeworld Description</h2>
       <div class="profile-details single-col">
          <p> 
-          <%= @person.planet.name %> has a <%= @person.planet.climate %> climate and its gravity equals to <%= @person.planet.gravity %>. The planet landscape is moslty <%= @person.planet.terrain %> with a population estimated at <%= @person.planet.population %> population.
+          The planet <%=@person.planet.name %> has a <%= @person.planet.climate %> climate and its gravity equals to <%= @person.planet.gravity %>. The planet landscape is moslty <%= @person.planet.terrain %> with a population estimated at <%= @person.planet.population %> population.
         </p>
       </div>
     </div>
 
     <!-- Card 3: Films -->
     <div class="profile-card films-card">
-      <h2 class="card-subtitle">Films</h2>
+      <h2 class="card-subtitle">Films Appearance</h2>
       <div class="films-list">
         <% if @person.films.any? %>
           <ul style="list-style-type: none; padding: 0;">

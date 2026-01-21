@@ -11,11 +11,11 @@ Rails.application.routes.draw do
 
       # Defines the root path route ("/")
 
-      root "world#index"
+      root "characters#index"
 
-      get "/world", to: "world#index"
+      get "/characters", to: "characters#index"
 
-      get "/world/:id", to: "world#show", as: :world_show
+      get "/characters/:id", to: "characters#show", as: :character_show
 
     end
 

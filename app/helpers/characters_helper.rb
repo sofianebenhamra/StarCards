@@ -1,4 +1,4 @@
-module WorldHelper
+module CharactersHelper
   def pronoun_for(person)
     case person.gender.downcase
     when 'male'

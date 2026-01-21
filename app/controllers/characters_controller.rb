@@ -1,4 +1,4 @@
-class WorldController < ApplicationController
+class CharactersController < ApplicationController
   # GET /world
   def index
     @people = Person.includes(:planet).all

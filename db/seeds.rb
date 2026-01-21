@@ -20,7 +20,7 @@ def fetch_all(url)
 end
 
 puts "Fetching Planets..."
-planets_data = fetch_all('https://swapi.dev/api/planets/')
+planets_data = fetch_all('https://swapi.py4e.com/api/planets/')
 
 puts "Creating Planets..."
 planets_data.each do |planet_data|
@@ -34,13 +34,13 @@ planets_data.each do |planet_data|
 end
 
 puts "Fetching Species..."
-species_data = fetch_all('https://swapi.dev/api/species/')
+species_data = fetch_all('https://swapi.py4e.com/api/species/')
 species_map = species_data.each_with_object({}) do |specie, hash|
   hash[specie['url']] = specie['name']
 end
 
 puts "Fetching Films..."
-films_data = fetch_all('https://swapi.dev/api/films/')
+films_data = fetch_all('https://swapi.py4e.com/api/films/')
 films_map = films_data.each_with_object({}) do |film_data, hash|
   film = Film.find_or_initialize_by(url: film_data['url'])
   film.title = film_data['title']
@@ -54,7 +54,7 @@ films_map = films_data.each_with_object({}) do |film_data, hash|
 end
 
 puts "Fetching People..."
-people_data = fetch_all('https://swapi.dev/api/people/')
+people_data = fetch_all('https://swapi.py4e.com/api/people/')
 
 puts "Creating People..."
 people_data.each do |person_data|
@@ -74,7 +74,7 @@ people_data.each do |person_data|
     
     # Resolve species names from URLs
     species_names = person_data['species'].map { |url| species_map[url] }.compact
-    person.species = species_names.empty? ? 'Human' : species_names.join(", ")
+    person.species = species_names.empty? ? 'Unknown' : species_names.join(", ")
     
     person.planet = planet
     
