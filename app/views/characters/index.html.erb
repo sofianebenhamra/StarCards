@@ -2,8 +2,22 @@
 
 <h1 class="page-title">Star Wars Characters</h1>
 
+
+
 <div class="people-grid">
+
   <% @people.each do |person| %>
+
     <%= render partial: "characters/person", locals: { person: person } %>
+
   <% end %>
+
+</div>
+
+
+
+<div class="pagy-nav-container" style="display: flex; justify-content: center; margin: 2rem 0;">
+
+  <%== pagy_nav(@pagy) %>
+
 </div>

@@ -53,14 +53,6 @@ body.characters .detail-item .value {
   color: #fff;
 }
 
-body.characters .btn-details {
-  background-color: #3498db;
-}
-
-body.characters .btn-details:hover {
-  background-color: #2980b9;
-}
-
 body.characters .btn-back {
   background-color: #3498db;
 }
@@ -261,3 +253,13 @@ body.characters .card-subtitle {
 .btn-back:hover {
   background-color: #7f8c8d;
 }
+
+/* Pagy Pagination Styles */
+.pagy-nav {
+  display: flex;
+  gap: 10px;
+  font-family: inherit;
+  justify-content: center;
+  align-items: center;
+}
+

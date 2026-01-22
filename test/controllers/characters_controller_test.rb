@@ -11,7 +11,7 @@ class CharactersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should get show" do
-    get world_show_url(@person)
+    get character_show_url(@person)
     assert_response :success
   end
 end

@@ -44,10 +44,6 @@
         <span class="value"><%= @person.skin_color.capitalize %></span>
       </div>
     </div>
-
-    <div class="profile-actions">
-      <%= link_to "Back to Characters", characters_path, class: "btn-back" %>
-    </div>
   </div>
 
   <!-- Right Column: Description & Films -->
@@ -57,7 +53,7 @@
       <h2 class="card-subtitle">Character Description</h2>
       <div class="description-content">
         <p>
-          <%= @person.name %> was born on <%= @person.planet.name %> in year <%= @person.birth_year %>. <%= pronoun_for(@person) %> stands at <%= @person.height %>cm for <%= @person.mass %>kg with a <%= @person.skin_color %> skin color with <%= @person.eye_color %> and <%= @person.hair_color %> hairs.
+          <%= @person.name %> was born on <%= @person.planet.name %> in year <%= @person.birth_year %>. <%= pronoun_for(@person) %> stands at <%= @person.height %>cm for <%= @person.mass %>kg with a <%= @person.skin_color %> skin color with <%= @person.eye_color %> eyes and <%= @person.hair_color %> hairs.
         </p>
       </div>
 
@@ -86,6 +82,10 @@
           <p>Hasn't been in a film yet.</p>
         <% end %>
       </div>
+    </div>
+
+    <div class="profile-actions">
+      <%= link_to "Back to Characters", characters_path, class: "btn-back" %>
     </div>
   </div>
 </div>
